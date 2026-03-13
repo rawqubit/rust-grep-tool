@@ -102,3 +102,44 @@ fn highlight_pattern(line: &str, pattern: &str, ignore_case: bool) -> String {
     result.push_str(&line[last_end..]);
     result
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use colored::Colorize;
+
+    #[test]
+    fn test_highlight_pattern_exact_match() {
+        colored::control::set_override(true);
+        let result = highlight_pattern("hello world", "world", false);
+        assert_eq!(result, format!("hello {}", "world".red().bold()));
+    }
+
+    #[test]
+    fn test_highlight_pattern_ignore_case() {
+        colored::control::set_override(true);
+        let result = highlight_pattern("HELLO world", "hello", true);
+        assert_eq!(result, format!("{} world", "HELLO".red().bold()));
+    }
+
+    #[test]
+    fn test_highlight_pattern_no_match() {
+        colored::control::set_override(true);
+        let result = highlight_pattern("hello world", "foo", false);
+        assert_eq!(result, "hello world");
+    }
+
+    #[test]
+    fn test_highlight_pattern_multiple_matches() {
+        colored::control::set_override(true);
+        let result = highlight_pattern("foo bar foo", "foo", false);
+        assert_eq!(result, format!("{} bar {}", "foo".red().bold(), "foo".red().bold()));
+    }
+
+    #[test]
+    fn test_highlight_pattern_empty_string() {
+        colored::control::set_override(true);
+        let result = highlight_pattern("", "foo", false);
+        assert_eq!(result, "");
+    }
+}
