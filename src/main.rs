@@ -69,7 +69,7 @@ fn main() -> Result<()> {
                     };
 
                     // Highlight the pattern in the line
-                    let highlighted_line = highlight_pattern(&line, &cli.pattern, cli.ignore_case);
+                    let highlighted_line = highlight_pattern(&line, &cli.pattern, &pattern, cli.ignore_case);
                     println!("{} {}{}", display_path, line_num_str, highlighted_line);
                 }
                 line.clear();
@@ -80,7 +80,7 @@ fn main() -> Result<()> {
     Ok(())
 }
 
-fn highlight_pattern(line: &str, pattern: &str, ignore_case: bool) -> String {
+fn highlight_pattern(line: &str, pattern: &str, search_pattern: &str, ignore_case: bool) -> String {
     let mut result = String::new();
     let mut last_end = 0;
     let search_line = if ignore_case {
@@ -88,13 +88,8 @@ fn highlight_pattern(line: &str, pattern: &str, ignore_case: bool) -> String {
     } else {
         line.to_string()
     };
-    let search_pattern = if ignore_case {
-        pattern.to_lowercase()
-    } else {
-        pattern.to_string()
-    };
 
-    for (start, _) in search_line.match_indices(&search_pattern) {
+    for (start, _) in search_line.match_indices(search_pattern) {
         result.push_str(&line[last_end..start]);
         result.push_str(&line[start..start + pattern.len()].red().bold().to_string());
         last_end = start + pattern.len();
