@@ -102,3 +102,36 @@ fn highlight_pattern(line: &str, pattern: &str, ignore_case: bool) -> String {
     result.push_str(&line[last_end..]);
     result
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use colored::Colorize;
+
+    #[test]
+    fn test_highlight_pattern_unicode() {
+        let line = "Hello 🦀 World";
+        let pattern = "🦀";
+        let highlighted = highlight_pattern(line, pattern, false);
+        let expected = format!("Hello {} World", "🦀".red().bold());
+        assert_eq!(highlighted, expected);
+    }
+
+    #[test]
+    fn test_highlight_pattern_unicode_ignore_case() {
+        let line = "Hello 🦀 World";
+        let pattern = "🦀";
+        let highlighted = highlight_pattern(line, pattern, true);
+        let expected = format!("Hello {} World", "🦀".red().bold());
+        assert_eq!(highlighted, expected);
+    }
+
+    #[test]
+    fn test_highlight_pattern_ascii() {
+        let line = "Hello Rust World";
+        let pattern = "Rust";
+        let highlighted = highlight_pattern(line, pattern, false);
+        let expected = format!("Hello {} World", "Rust".red().bold());
+        assert_eq!(highlighted, expected);
+    }
+}
