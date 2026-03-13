@@ -8,3 +8,8 @@ anyhow = "1.0.102"
 clap = { version = "4.5.60", features = ["derive"] }
 colored = "3.1.1"
 walkdir = "2.5.0"
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.0"
+tempfile = "3.10"
