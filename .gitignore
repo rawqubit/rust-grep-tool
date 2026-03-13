@@ -1,1 +1,6 @@
 /target
+target/
+large_file.txt
+bench.sh
+bench2.sh
+test_ascii*

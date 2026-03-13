@@ -43,6 +43,7 @@ fn main() -> Result<()> {
             let mut reader = BufReader::new(file);
 
             let mut line = String::new();
+            let mut lower_line = String::new();
             let mut line_num = 0;
             while reader.read_line(&mut line).unwrap_or(0) > 0 {
                 line_num += 1;
@@ -55,7 +56,10 @@ fn main() -> Result<()> {
                 }
 
                 let found = if cli.ignore_case {
-                    line.to_lowercase().contains(&pattern)
+                    lower_line.clear();
+                    lower_line.push_str(&line);
+                    lower_line.make_ascii_lowercase();
+                    lower_line.contains(&pattern)
                 } else {
                     line.contains(&pattern)
                 };
